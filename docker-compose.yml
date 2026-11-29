@@ -1,0 +1,37 @@
+# FitPulse demo cluster: 1 config server, 2 shards (3 nodes each), 1 router
+x-mongo: &mongo
+  image: mongo:8
+  volumes:
+    - ./init:/init:ro
+
+services:
+  cfg1:
+    <<: *mongo
+    command: mongod --configsvr --replSet cfgRS --port 27017 --bind_ip_all --wiredTigerCacheSizeGB 0.25
+
+  s1a:
+    <<: *mongo
+    command: &shard1 mongod --shardsvr --replSet shard1 --port 27017 --bind_ip_all --wiredTigerCacheSizeGB 0.25
+  s1b:
+    <<: *mongo
+    command: *shard1
+  s1c:
+    <<: *mongo
+    command: *shard1
+
+  s2a:
+    <<: *mongo
+    command: &shard2 mongod --shardsvr --replSet shard2 --port 27017 --bind_ip_all --wiredTigerCacheSizeGB 0.25
+  s2b:
+    <<: *mongo
+    command: *shard2
+  s2c:
+    <<: *mongo
+    command: *shard2
+
+  mongos:
+    <<: *mongo
+    command: mongos --configdb cfgRS/cfg1:27017 --port 27017 --bind_ip_all
+    ports:
+      - "127.0.0.1:27030:27017"   # reachable from your computer only
+    depends_on: [cfg1]

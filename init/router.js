@@ -1,0 +1,6 @@
+sh.addShard("shard1/s1a:27017,s1b:27017,s1c:27017")
+sh.addShard("shard2/s2a:27017,s2b:27017,s2c:27017")
+sh.enableSharding("fitpulse")
+sh.shardCollection("fitpulse.activities", {userId: "hashed"})
+sh.shardCollection("fitpulse.activity_streams", {userId: "hashed"})
+print("Sharding is ready")

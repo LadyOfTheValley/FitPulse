@@ -1,0 +1,18 @@
+[theme]
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+baseRadius = "0.75rem"
+showWidgetBorder = true
+
+[theme.light]
+primaryColor = "#CF6665"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F6F8FF"
+textColor = "#32353A"
+borderColor = "#D3DBFF"
+
+[theme.dark]
+primaryColor = "#FF8C8B"
+backgroundColor = "#171A2B"
+secondaryBackgroundColor = "#22263D"
+textColor = "#F6F8FF"
+borderColor = "#3C4470"
